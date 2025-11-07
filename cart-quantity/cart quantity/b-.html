@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart Quantity</title>
+    <link rel="stylesheet" href="b-.css" />
+  </head>
+  <body>
+    <div class="cart-container">
+      <h1 class="cart-title">Shopping Cart</h1>
+
+      <div class="button-group">
+        <button class="primary-btn" onclick="addToCart(1)">
+          <i class="fas fa-cart-plus"></i> Add to Cart
+        </button>
+        <button class="danger-btn" onclick="resetCart()">
+          <i class="fas fa-trash"></i> Reset Cart
+        </button>
+        <button class="secondary-btn" onclick="addToCart(2)">
+          <i class="fas fa-plus"></i> Add 2
+        </button>
+        <button class="secondary-btn" onclick="addToCart(3)">
+          <i class="fas fa-plus"></i> Add 3
+        </button>
+      </div>
+
+      <label class="quantity-label" for="cartQuantity"
+        >Current Cart Quantity</label
+      >
+      <input
+        type="text"
+        id="cartQuantity"
+        class="quantity-input"
+        value=""
+        readonly
+      />
+    </div>
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+
+    <script>
+      let cartQuantity = 0;
+      const cartQuantityInput = document.getElementById("cartQuantity");
+
+      function addToCart(amount) {
+        cartQuantity += amount;
+        console.log(`Cart quantity: ${cartQuantity}`);
+        updateDisplay();
+      }
+
+      function resetCart() {
+        cartQuantity = 0;
+        console.log("Cart was reset");
+        updateDisplay();
+      }
+
+      function updateDisplay() {
+        cartQuantityInput.value = cartQuantity;
+      }
+
+      // Initial display update
+      updateDisplay();
+
+      // Regular updates
+      setInterval(updateDisplay, 100);
+    </script>
+  </body>
+</html>
